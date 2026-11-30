@@ -1,0 +1,80 @@
+/* Every color, font, space, duration and easing for the site lives here. */
+
+@font-face {
+  font-family: "Roboto Flex"; font-style: normal; font-weight: 300 900; font-stretch: 75% 125%; font-display: swap;
+  src: url("https://fonts.gstatic.com/s/robotoflex/v31/NaNNepOXO_NexZs0b5QrzlOHb8wCikXpYqmZsWI-__OGbt8jZktqc2V3Zs0KvDLdBP8SBZtOs2IifRuUZQMsPJtUsR4DEK6cULNeUx9XgTnH37Ha_FIAp4Fm0PP1hw45DntW2x0wZGzhPmr1YNMYKYn9_1IQXGwJAiUJVUMdN5YUW4O8HtSoXjC1z3QSabshNFVe3e0O5j3ZjrZCu23Qd6u4OPFu02G5.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Color */
+  --paper: #f8f7f3;        /* off-white page */
+  --paper-deep: #ece9df;   /* image wells, video covers */
+  --paper-veil: rgb(248 247 243 / 0.85); /* floating buttons: see-through, yet gold text stays 4.5:1 over pure black */
+  --gold-star: #c8940f;    /* starburst strokes, underlines (decorative) */
+  --gold-logo: #a97800;    /* logo and large headings, 3:1 or better */
+  --gold-text: #765200;    /* small gold text, 4.5:1 or better */
+  --ink: #262014;          /* body text */
+  --ink-soft: #5c5344;     /* captions */
+  --stage: #14110b;        /* viewer background, fully opaque so the page never shows through */
+  --on-stage: #f8f7f3;
+
+  /* Type: the two voices of the logo, heavy "fb" and light "PORTFOLIO" */
+  --font: "Roboto Flex", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --heavy-weight: 820;
+  --heavy-width: 82%;
+  --light-weight: 300;
+  --text-weight: 390;
+  --size-small: 0.9375rem;
+  --size-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --size-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --size-work: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --size-section: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --size-label: clamp(1.875rem, 1.6rem + 0.8vw, 2.25rem);
+  --size-page: clamp(3.5rem, 2rem + 7vw, 7.5rem);
+  --leading: 1.62;
+  --measure: 64ch;
+
+  /* Space */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2.25rem;
+  --s7: 3.5rem;
+  --s8: clamp(4rem, 3rem + 4vw, 7rem);
+  --gutter: clamp(1rem, 4.5vw, 4.5rem);
+  --page-max: 80rem;
+  --label-col: 15.5rem;
+  --row-height: 9.5rem;    /* target photo height when rows wrap on phones */
+
+  /* Stroke */
+  --star-stroke: 3.2;
+  --line: 2px;
+
+  /* Motion */
+  --dur-press: 110ms;
+  --dur-fade: 150ms;       /* opacity feedback, and the only motion left when motion is reduced */
+  --dur-hover: 240ms;
+  --dur-leave: 160ms;      /* page leaving, photo stepping out */
+  --dur-page: 340ms;       /* page arriving, underline traveling */
+  --dur-open: 440ms;       /* photo leaves its place */
+  --dur-close: 300ms;      /* photo returns to it */
+  --dur-reveal: 700ms;
+  --dur-draw: 2200ms;      /* the whole starburst phrase, first line to last */
+  --stagger: 110ms;        /* one count of the canon within a row */
+  --reveal-enter: 28px;    /* how far a photo travels in from the wings */
+  --step: 24px;            /* how far next and previous travel */
+  --settle: 9deg;          /* turn a star makes as it is drawn */
+  --lag: 80ms;             /* drift: first star's delay behind the visitor */
+  --lag-count: 50ms;       /* drift: extra delay for each star after it */
+  --away: 10rem;           /* how far down before Top appears */
+  --reveal-from: 0.2;      /* never fully hidden, even if a reveal fails */
+  --drift-scroll: 26px;    /* farthest a star travels on scroll */
+  --drift-hover: 9px;      /* farthest a star travels on hover */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);     /* arrivals */
+  --ease-in: cubic-bezier(0.5, 0, 0.9, 0.4);     /* departures */
+  --ease-pen: cubic-bezier(0.35, 0.2, 0.65, 0.8);  /* near-even, so the line never seems to stop between stars */
+  --ease-sway: cubic-bezier(0.45, 0.05, 0.2, 1); /* traveling underline */
+}

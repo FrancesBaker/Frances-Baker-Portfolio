@@ -1,0 +1,187 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+html.viewing { overflow: hidden; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip;
+  font-family: var(--font); font-size: var(--size-body); font-weight: var(--text-weight); line-height: var(--leading);
+  -webkit-font-smoothing: antialiased;
+}
+img, video, svg { display: block; max-width: 100%; }
+picture { display: contents; }
+h1, h2, h3, p, figure, ul { margin: 0; padding: 0; }
+a { color: var(--gold-text); text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--gold-text); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--gutter); top: 0; padding: var(--s2) var(--s4); background: var(--ink); color: var(--paper); z-index: 5; transform: translateY(-120%); }
+.skip:focus { transform: none; }
+
+/* Header */
+.site-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--s5) var(--s7);
+  width: 100%; max-width: calc(var(--page-max) + 2 * var(--gutter)); margin: 0 auto;
+  padding: clamp(1.5rem, 3.5vw, 3rem) max(var(--gutter), clamp(1rem, 8vw, 8rem)) var(--s5) var(--gutter);
+}
+.logo { position: relative; display: inline-flex; align-items: flex-start; color: var(--gold-logo); text-decoration: none; line-height: 1; }
+.logo b { font-size: clamp(4.25rem, 3.6rem + 2.4vw, 5.75rem); font-weight: 900; font-stretch: 82%; letter-spacing: 0.005em; line-height: 0.86; }
+.logo span { margin: 0.02em 0 0 -0.86em; padding-top: 0.12em; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4375rem); font-weight: 340; font-stretch: 92%; text-transform: uppercase; color: var(--gold-text); }
+.site-nav ul { display: flex; gap: clamp(1.5rem, 4.4vw, 4.25rem); list-style: none; }
+.site-nav a { position: relative; display: block; padding: 0.7rem 0; color: var(--gold-text); text-decoration: none; text-transform: uppercase; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); font-weight: 400; line-height: 1.2; }
+.site-nav i { position: absolute; left: 0; right: 0; bottom: 0.3rem; height: var(--line); background: var(--gold-star); transform: scaleX(0); transform-origin: left; }
+.site-nav a:focus-visible i, .site-nav [aria-current] i { transform: none; }
+@media (hover: hover) { .site-nav a:hover i { transform: none; } }
+
+/* Page frame */
+main { flex: 1; width: 100%; max-width: calc(var(--page-max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter) var(--s8); }
+h1.title { margin: var(--s6) 0 var(--s5); color: var(--gold-logo); font-size: var(--size-page); font-weight: var(--heavy-weight); font-stretch: var(--heavy-width); line-height: 0.95; letter-spacing: -0.03em; text-wrap: balance; }
+h2 { color: var(--gold-text); font-size: var(--size-section); font-weight: var(--light-weight); font-stretch: 94%; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+h3 { font-size: var(--size-work); font-weight: 720; font-stretch: 88%; line-height: 1.15; text-wrap: balance; }
+.prose { max-width: var(--measure); display: grid; gap: 1.1em; }
+.prose p { text-wrap: pretty; }
+.section { padding-top: var(--s8); scroll-margin-top: 2.5rem; }
+.section > h2 { margin-bottom: var(--s6); }
+.site-foot { padding: var(--s5) var(--gutter) 5rem; /* room for Top */ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s3); width: 100%; max-width: calc(var(--page-max) + 2 * var(--gutter)); margin: 0 auto; font-size: var(--size-small); color: var(--ink-soft); }
+.site-foot a { display: inline-block; padding: var(--s2) 0; }
+
+/* Buttons and placeholders */
+.actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+.btn { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0.55rem 1.25rem; border: 1.5px solid var(--gold-text); border-radius: 999px; background: none; color: var(--gold-text); font: inherit; font-size: var(--size-small); font-weight: 520; line-height: 1.25; text-decoration: none; cursor: pointer; }
+.btn { position: relative; isolation: isolate; overflow: hidden; }
+.btn::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: var(--gold-text); opacity: 0; transition: opacity var(--dur-fade) linear; }
+.btn { transition: color 0s linear calc(var(--dur-fade) / 2); } /* a step halfway through the fill, not a color animation */
+.btn:active { color: var(--paper); }
+.btn:active::before { opacity: 1; }
+@media (hover: hover) { .btn:hover { color: var(--paper); } .btn:hover::before { opacity: 1; } }
+.todo { padding: 0.1em 0.4em; border: 1.5px dashed var(--gold-text); color: var(--gold-text); font-weight: 480; }
+.btn.todo { cursor: default; border-style: dashed; padding: 0.55rem 1.25rem; }
+.btn.todo, .btn.todo:hover, .btn.todo:active { color: var(--gold-text); }
+.btn.todo::before { content: none; }
+
+/* Top. Always there without JavaScript; with it, shown once the page has scrolled. */
+.to-top { position: fixed; z-index: 2; right: max(var(--s4), calc(var(--gutter) / 2)); bottom: calc(var(--s4) + env(safe-area-inset-bottom, 0px)); }
+html.at-top .to-top { opacity: 0; visibility: hidden; }
+.to-top { transition: opacity var(--dur-fade) linear, visibility 0s linear, color 0s linear calc(var(--dur-fade) / 2); }
+html.at-top .to-top { transition: opacity var(--dur-fade) linear, visibility 0s linear var(--dur-fade); }
+.away-mark { position: absolute; top: 0; left: 0; width: 1px; height: var(--away); pointer-events: none; }
+html.viewing .to-top { visibility: hidden; }
+
+/* Starbursts */
+.star { fill: none; stroke: var(--gold-star); stroke-width: var(--star-stroke); stroke-linejoin: round; stroke-linecap: round; transform-box: fill-box; transform-origin: center; }
+.stars { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; pointer-events: none; }
+
+/* Home */
+.home main { display: flex; flex-direction: column; align-items: center; }
+.portrait { position: relative; width: min(21.5rem, 60vw, 42vh); min-width: 11rem; margin: clamp(1.5rem, 4vh, 3.25rem) auto 0; }
+.portrait img { width: 100%; height: auto; }
+.hello { max-width: 31ch; margin-top: clamp(4.5rem, 12vh, 7rem); text-align: center; font-size: var(--size-lead); line-height: 1.45; text-wrap: balance; }
+
+/* About */
+.bio { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
+.headshot { position: relative; width: min(24rem, 78%); margin: var(--s4) auto 0; }
+.headshot img { width: 100%; height: auto; }
+.pair { display: flex; gap: var(--s4); margin-top: var(--s7); max-width: 25rem; }
+.pair .card { flex: calc(var(--r) * 100) 1 0; }
+
+/* Dance and Admin: label column beside media column */
+.entry { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) var(--s6); padding-top: var(--s7); }
+h2 + .entry { padding-top: 0; }
+.entry.section { padding-top: var(--s8); }
+.label h2 { font-size: var(--size-label); }
+
+.label p { margin-top: var(--s2); color: var(--ink-soft); font-size: var(--size-small); line-height: 1.45; }
+.jump { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0 calc(-1 * var(--s2)); padding: var(--s2); width: fit-content; pointer-events: none; } /* the bar itself is clear, and clicks pass through it */
+.jump .btn { padding-inline: 1rem; white-space: nowrap; pointer-events: auto; }
+.jump .btn, .to-top { background: var(--paper-veil); }
+@media (max-width: 30rem) { .jump { flex-wrap: nowrap; gap: var(--s1); } .jump .btn { padding-inline: 0.7rem; font-size: 0.8125rem; } }
+.stat { margin-top: 1.1em; font-weight: 560; }
+.media { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+.prose + .media, .stat + .media, .body > p + .media { margin-top: var(--s6); }
+.row { display: flex; flex-wrap: wrap; gap: var(--s3); }
+.card { position: relative; display: block; flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--row-height)); aspect-ratio: var(--r); overflow: hidden; background: var(--paper-deep); color: var(--gold-text); cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.card img { width: 100%; height: 100%; object-fit: cover; }
+.card:focus-visible { outline-offset: 2px; z-index: 1; }
+.row.narrow { max-width: 26rem; }
+.row.mid { max-width: 38rem; }
+.video { cursor: pointer; display: grid; place-items: center; text-decoration: none; min-width: 0; overflow: visible; }
+.video svg { width: min(58%, 13rem); aspect-ratio: 1; overflow: visible; }
+.video .play { fill: var(--gold-text); }
+.video span { position: absolute; left: var(--s3); bottom: var(--s2); right: var(--s3); font-size: var(--size-small); line-height: 1.3; font-weight: 520; }
+
+/* Viewer */
+dialog.viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--on-stage); overflow: hidden; }
+dialog.viewer::backdrop { background: none; }
+.viewer .shade { position: absolute; inset: 0; background: var(--stage); }
+.viewer .stage { position: absolute; inset: 4.25rem var(--s4) 1.25rem; display: grid; place-items: center; }
+.viewer .stage > * { grid-area: 1 / 1; max-width: 100%; max-height: 100%; object-fit: contain; background: #000; }
+.viewer .bar { position: absolute; inset: 0 0 auto; display: flex; justify-content: flex-end; gap: var(--s2); padding: var(--s3) var(--s4); }
+.viewer .btn { color: var(--on-stage); border-color: var(--on-stage); }
+.viewer .btn::before { background: var(--on-stage); }
+.viewer .btn:active { color: var(--stage); }
+@media (hover: hover) { .viewer .btn:hover { color: var(--stage); } }
+.viewer :focus-visible { outline-color: var(--on-stage); }
+.viewer .btn[hidden] { display: none; }
+
+@media (min-width: 46rem) {
+  .row { flex-wrap: nowrap; }
+  .card { flex: calc(var(--r) * 100) 1 0; }
+  .bio { grid-template-columns: minmax(16rem, 25rem) minmax(0, 1fr); gap: clamp(3rem, 7vw, 7rem); align-items: start; }
+  .headshot { width: 100%; margin: 0; }
+}
+@media (min-width: 60rem) {
+  .entry { grid-template-columns: var(--label-col) minmax(0, 1fr); }
+  .statement { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); gap: var(--s6); }
+}
+
+/* Motion.
+   Thesis: canon, one phrase taken up in turn. A single line passes from starburst to
+   starburst, photos enter from the wings one count apart, and a photo leaves its place
+   and returns to it. Only transform, opacity and SVG strokes move.
+   Everything in this block is skipped when the visitor asks for less motion; what stays
+   for them is the short opacity feedback on buttons and the viewer. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Between pages: the old page leaves quickly, the new one settles, the underline travels. */
+  @view-transition { navigation: auto; }
+  .site-head { view-transition-name: site-head; }
+  .site-nav [aria-current] i { view-transition-name: nav-line; }
+  ::view-transition { background: var(--paper); }
+  ::view-transition-group(*) { animation-duration: var(--dur-page); animation-timing-function: var(--ease-sway); }
+  ::view-transition-old(root) { animation-duration: var(--dur-leave); animation-timing-function: linear; }
+  ::view-transition-new(root) { animation-duration: var(--dur-page); animation-delay: var(--dur-leave); animation-timing-function: var(--ease-out); }
+
+  /* The underline enters on one side and leaves by the other. */
+  .site-nav i { transform-origin: right; transition: transform var(--dur-hover) var(--ease-out); }
+  .site-nav a:focus-visible i, .site-nav [aria-current] i { transform-origin: left; }
+  @media (hover: hover) { .site-nav a:hover i { transform-origin: left; } }
+  html.leaving .site-nav a:not([aria-current]) i { transform: scaleX(0); transition: none; }
+
+  .btn { transition: transform var(--dur-press) var(--ease-out), color 0s linear calc(var(--dur-fade) / 2); }
+  .to-top { transition: opacity var(--dur-hover) var(--ease-out), transform var(--dur-hover) var(--ease-out), visibility 0s linear, color 0s linear calc(var(--dur-fade) / 2); }
+  html.at-top .to-top { transform: translateY(0.75rem); transition: opacity var(--dur-fade) linear, transform var(--dur-fade) var(--ease-in), visibility 0s linear var(--dur-fade); }
+  .btn:not(.todo):active { transform: scale(0.97); }
+  .card img { transition: transform var(--dur-hover) var(--ease-out); }
+  @media (hover: hover) { .card:hover:not(.landed) img { transform: scale(1.018); } } /* a photo that has just landed stays still until the pointer leaves; focus has its outline */
+  .card:active img { transform: scale(0.995); transition-duration: var(--dur-press); }
+  .video .star { transition: transform var(--dur-open) var(--ease-out); }
+  @media (hover: hover) { .video:hover:not(.landed) .star { transform: rotate(14deg) scale(1.04); } }
+  .video:active:not(.landed) .star { transform: rotate(14deg) scale(0.97); transition-duration: var(--dur-press); }
+
+  /* Landing: one pen. Each star starts as the one before it closes. Without this rule they are already drawn. */
+  html.draw .portrait .star {
+    animation: draw calc(var(--span) * var(--dur-draw)) var(--ease-pen) backwards, settle calc(var(--span) * var(--dur-draw) + var(--dur-open)) var(--ease-out) backwards;
+    animation-delay: calc(var(--from) * var(--dur-draw));
+  }
+  @keyframes draw { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+  @keyframes settle { from { rotate: calc(var(--turn) * -1 * var(--settle)); } to { rotate: 0deg; } }
+
+  /* Dance and Admin: photos enter from alternate wings. JS adds .waiting only to rows still below the screen. */
+  main .row .card { transition: opacity var(--dur-reveal) var(--ease-out) calc(var(--i, 0) * var(--stagger)), transform var(--dur-reveal) var(--ease-out) calc(var(--i, 0) * var(--stagger)); }
+  main .row.settled .card { transition: none; }
+  main .row.waiting .card { opacity: var(--reveal-from); transform: translateX(calc(var(--wing, -1) * var(--reveal-enter))); transition: none; }
+  main .row.waiting .card:focus-visible { opacity: 1; transform: none; }
+
+  /* While a photo is open, its place is empty. The viewer always clears this when it closes. */
+  html.viewing .card.lifted { opacity: 0; transition: none; }
+}
+@media print { .row .card { opacity: 1 !important; transform: none !important; } }
