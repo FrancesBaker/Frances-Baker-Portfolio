@@ -49,6 +49,11 @@
      measured in time, so it looks the same on 60 and 120 Hz screens. Nothing runs at rest. */
   const portrait = document.querySelector('.portrait');
   if (portrait) {
+    /* The stars draw on every arrival. A page the browser kept and brings back needs them started again. */
+    addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      root.classList.remove('draw'); void portrait.offsetWidth; root.classList.add('draw');
+    });
     const far = num('--drift-scroll'), near = num('--drift-hover'), lag = num('--lag'), count = num('--lag-count');
     const stars = [...portrait.querySelectorAll('.star')].map((el, n) => ({ el, depth: +el.dataset.depth, turn: +el.dataset.turn, tau: lag + n * count, x: 0, y: 0, s: 0 }));
     const aim = { x: 0, y: 0, s: 0 };

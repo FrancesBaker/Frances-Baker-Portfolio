@@ -46,8 +46,8 @@ h3 { font-size: var(--size-work); font-weight: 720; font-stretch: 88%; line-heig
 /* Buttons and placeholders */
 .actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
 .btn { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0.55rem 1.25rem; border: 1.5px solid var(--gold-text); border-radius: 999px; background: none; color: var(--gold-text); font: inherit; font-size: var(--size-small); font-weight: 520; line-height: 1.25; text-decoration: none; cursor: pointer; }
-.btn { position: relative; isolation: isolate; overflow: hidden; }
-.btn::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: var(--gold-text); opacity: 0; transition: opacity var(--dur-fade) linear; }
+.btn { position: relative; isolation: isolate; }
+.btn::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; /* over the border and its soft outer edge, so no page shows through */ z-index: -1; background: var(--gold-text); opacity: 0; transition: opacity var(--dur-fade) linear; }
 .btn { transition: color 0s linear calc(var(--dur-fade) / 2); } /* a step halfway through the fill, not a color animation */
 .btn:active { color: var(--paper); }
 .btn:active::before { opacity: 1; }
